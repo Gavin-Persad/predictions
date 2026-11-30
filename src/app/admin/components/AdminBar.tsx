@@ -27,6 +27,7 @@ export default function AdminBar() {
   const [awaitingScoresWeeks, setAwaitingScoresWeeks] = useState<GameWeek[]>([]);
   const [loading, setLoading] = useState(true);
   const [showReadyForScores, setShowReadyForScores] = useState(false);
+  const [predictionsCount, setPredictionsCount] = useState<{ entered: number; total: number } | null>(null);
 
   useEffect(() => {
     const fetchGameWeekStatus = async () => {
@@ -74,7 +75,33 @@ export default function AdminBar() {
         const status = await determineGameWeekStatus(mostRecent);
         setGameWeekStatus(status);
 
-        if (status === 'awaiting_scores') {
+        if (status === 'predictions') {
+          const { data: seasonPlayers } = await supabase
+            .from('season_players')
+            .select('id')
+            .eq('season_id', seasonData.id);
+
+          const totalPlayers = seasonPlayers?.length || 0;
+
+          // Get fixtures for this game week
+          const { data: fixtures } = await supabase
+            .from('fixtures')
+            .select('id')
+            .eq('game_week_id', mostRecent.id);
+
+          const fixtureIds = fixtures?.map(f => f.id) || [];
+
+          // Get predictions for these fixtures and count unique users
+          const { data: predictions } = await supabase
+            .from('predictions')
+            .select('user_id')
+            .in('fixture_id', fixtureIds);
+
+          const uniqueUsers = new Set(predictions?.map(p => p.user_id) || []);
+          const enteredPredictions = uniqueUsers.size;
+
+          setPredictionsCount({ entered: enteredPredictions, total: totalPlayers });
+        } else if (status === 'awaiting_scores') {
           const { data: allWeeks } = await supabase
             .from('game_weeks')
             .select(`
@@ -136,6 +163,18 @@ export default function AdminBar() {
       case 'completed': return '#B6F23C'; // green
       default: return '#8A97A6'; // grey
     }
+  };
+
+  const formatDeadline = (dateString: string): string => {
+    const date = new Date(dateString);
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const dayName = days[date.getUTCDay()];
+    const dayNum = date.getUTCDate();
+    const monthName = months[date.getUTCMonth()];
+    const hour = date.getUTCHours();
+    const minute = String(date.getUTCMinutes()).padStart(2, '0');
+    return `${dayName} ${dayNum}th ${monthName} at ${hour}:${minute}`;
   };
 
   if (showReadyForScores && currentSeasonId) {
@@ -290,7 +329,14 @@ export default function AdminBar() {
           <span className="text-2xl">{getStatusEmoji(gameWeekStatus)}</span>
           <p className="font-semibold">Game week {recentGameWeek.week_number}</p>
         </div>
-        <p className="text-sm">{getStatusLabelWithTime(gameWeekStatus, recentGameWeek)}</p>
+        {gameWeekStatus === 'predictions' && predictionsCount ? (
+          <div className="text-sm">
+            <p>{predictionsCount.entered}/{predictionsCount.total} players have entered scores</p>
+            <p style={{ color: '#8A97A6' }}>Deadline: {formatDeadline(recentGameWeek.predictions_close)}</p>
+          </div>
+        ) : (
+          <p className="text-sm">{getStatusLabelWithTime(gameWeekStatus, recentGameWeek)}</p>
+        )}
       </div>
     </section>
   );

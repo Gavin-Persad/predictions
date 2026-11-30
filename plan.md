@@ -4,7 +4,6 @@
 
 ### change needed
 
-- change admin bar game status bars to incluce time of status change, and maybe progress bar.
 
 - Admin page, set up then add modules. Edit Awards, Create/ Edit Season, Edit Players, Create/Edit Game Weeks, Edit Manager of the month, Edit George Cup, Edit Lavery Cup
 - Create Enter Correct Scores, remove 88-88 change to no score for no entry, add previous league position to supabase and edit league table to show this place change.
