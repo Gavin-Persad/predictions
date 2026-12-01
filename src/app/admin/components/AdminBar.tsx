@@ -28,6 +28,8 @@ export default function AdminBar() {
   const [loading, setLoading] = useState(true);
   const [showReadyForScores, setShowReadyForScores] = useState(false);
   const [predictionsCount, setPredictionsCount] = useState<{ entered: number; total: number } | null>(null);
+  const [playersList, setPlayersList] = useState<{ notEntered: string[]; entered: string[] } | null>(null);
+  const [showPlayersPopover, setShowPlayersPopover] = useState(false);
 
   useEffect(() => {
     const fetchGameWeekStatus = async () => {
@@ -78,7 +80,7 @@ export default function AdminBar() {
         if (status === 'predictions') {
           const { data: seasonPlayers } = await supabase
             .from('season_players')
-            .select('id')
+            .select('player_id')
             .eq('season_id', seasonData.id);
 
           const totalPlayers = seasonPlayers?.length || 0;
@@ -91,14 +93,45 @@ export default function AdminBar() {
 
           const fixtureIds = fixtures?.map(f => f.id) || [];
 
-          // Get predictions for these fixtures and count unique users
-          const { data: predictions } = await supabase
-            .from('predictions')
-            .select('user_id')
-            .in('fixture_id', fixtureIds);
+          let predictions: any[] = [];
+          if (fixtureIds.length > 0) {
+            const { data } = await supabase
+              .from('predictions')
+              .select('user_id')
+              .in('fixture_id', fixtureIds);
+            predictions = data || [];
+          }
 
-          const uniqueUsers = new Set(predictions?.map(p => p.user_id) || []);
+          const uniqueUsers = new Set(predictions.map(p => p.user_id) || []);
           const enteredPredictions = uniqueUsers.size;
+
+          // Get player profiles for entered and not entered lists
+          const playerIds = seasonPlayers?.map(sp => sp.player_id) || [];
+          
+          if (playerIds.length > 0) {
+            const { data: profiles } = await supabase
+              .from('profiles')
+              .select('id, username')
+              .in('id', playerIds);
+
+            const enteredNames: string[] = [];
+            const notEnteredNames: string[] = [];
+
+            if (profiles) {
+              profiles.forEach(profile => {
+                if (uniqueUsers.has(profile.id)) {
+                  enteredNames.push(profile.username);
+                } else {
+                  notEnteredNames.push(profile.username);
+                }
+              });
+            }
+
+            setPlayersList({
+              notEntered: notEnteredNames.sort(),
+              entered: enteredNames.sort()
+            });
+          }
 
           setPredictionsCount({ entered: enteredPredictions, total: totalPlayers });
         } else if (status === 'awaiting_scores') {
@@ -330,9 +363,66 @@ export default function AdminBar() {
           <p className="font-semibold">Game week {recentGameWeek.week_number}</p>
         </div>
         {gameWeekStatus === 'predictions' && predictionsCount ? (
-          <div className="text-sm">
-            <p>{predictionsCount.entered}/{predictionsCount.total} players have entered scores</p>
-            <p style={{ color: '#8A97A6' }}>Deadline: {formatDeadline(recentGameWeek.predictions_close)}</p>
+          <div className="text-sm relative">
+            <div className="flex items-center gap-2">
+              <div>
+                <p>{predictionsCount.entered}/{predictionsCount.total} players have entered scores</p>
+                <p style={{ color: '#8A97A6' }}>Deadline: {formatDeadline(recentGameWeek.predictions_close)}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPlayersPopover(!showPlayersPopover)}
+                className="rounded-full w-6 h-6 flex items-center justify-center hover:opacity-80 transition-opacity"
+                style={{ backgroundColor: 'transparent', border: `1px solid ${getStatusColor(gameWeekStatus)}` }}
+                title="Click to see player list"
+              >
+                <i style={{ fontSize: '14px', color: 'var(--color-text)', fontStyle: 'italic' }}>i</i>
+              </button>
+            </div>
+
+            {showPlayersPopover && playersList && (
+              <div
+                className="absolute top-full right-0 mt-2 rounded-lg border shadow-lg z-50 w-64"
+                style={{
+                  backgroundColor: colors.panel,
+                  borderColor: colors.border,
+                  maxHeight: '400px',
+                  overflowY: 'auto'
+                }}
+              >
+                <div className="p-3">
+                  {playersList.notEntered.length > 0 && (
+                    <>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6B6B] mb-2">
+                        Not Entered ({playersList.notEntered.length})
+                      </p>
+                      <ul className="text-sm mb-4 space-y-1">
+                        {playersList.notEntered.map((name) => (
+                          <li key={name} className="text-[var(--color-text)]">
+                            • {name}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+
+                  {playersList.entered.length > 0 && (
+                    <>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B6F23C] mb-2">
+                        Entered ({playersList.entered.length})
+                      </p>
+                      <ul className="text-sm space-y-1">
+                        {playersList.entered.map((name) => (
+                          <li key={name} className="text-[var(--color-text)]">
+                            • {name}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           <p className="text-sm">{getStatusLabelWithTime(gameWeekStatus, recentGameWeek)}</p>
