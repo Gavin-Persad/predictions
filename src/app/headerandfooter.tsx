@@ -49,11 +49,14 @@ export function AppHeader({
         <Link
           href="/"
           onClick={handleLogoClick}
-          className="flex items-center gap-3 text-[var(--color-text)] transition-opacity hover:opacity-90"
+          className="flex items-center gap-3 transition-opacity hover:opacity-90"
           aria-label="Back to home"
+          style={{ color: '#E8EDF2' }}
         >
-          <Logo className="h-4 w-4 text-[var(--color-lime)]" />
-          <span className="text-base font-semibold tracking-[-0.02em] text-[var(--color-text)] sm:text-lg">
+          <div style={{ color: '#B6F23C' }}>
+            <Logo className="h-4 w-4" />
+          </div>
+          <span className="text-base font-semibold tracking-[-0.02em] sm:text-lg" style={{ color: '#E8EDF2' }}>
             The George Predictions League
           </span>
         </Link>
@@ -61,17 +64,18 @@ export function AppHeader({
         <button
           type="button"
           onClick={onOpenProfileSettings}
-          className="rounded-full border px-2.5 py-1 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] sm:text-sm"
+          className="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] sm:text-sm"
           style={{
-            borderColor: colors.borderStrong,
-            backgroundColor: colors.field,
+            borderColor: '#3A4A5E',
+            backgroundColor: '#1A2332',
+            color: '#E8EDF2'
           }}
         >
           {profileName || 'Profile'}
         </button>
       </div>
 
-      <div className="text-right text-sm text-[var(--color-muted)] sm:text-base">
+      <div className="text-right text-sm sm:text-base" style={{ color: '#8A97A6' }}>
         <span className="hidden sm:inline">Current Season: </span>
         {seasonName || 'Current season'}
       </div>
@@ -103,10 +107,10 @@ export function AppFooter({ onOpenProfileSettings }: { onOpenProfileSettings?: (
           aria-label="Footer navigation"
           className="flex flex-col items-center gap-2 text-sm sm:gap-3"
         >
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-[var(--color-muted)]">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center" style={{ color: '#8A97A6' }}>
             {navItems.map((item) => {
               const content = (
-                <span className="transition-colors hover:text-[var(--color-lime)]">{item.label}</span>
+                <span className="transition-colors hover:text-[var(--color-lime)]" style={{ color: 'inherit' }}>{item.label}</span>
               );
 
               if (item.onClick) {
@@ -115,7 +119,8 @@ export function AppFooter({ onOpenProfileSettings }: { onOpenProfileSettings?: (
                     key={item.label}
                     type="button"
                     onClick={item.onClick}
-                    className="inline-flex items-center justify-center text-[var(--color-muted)]"
+                    className="inline-flex items-center justify-center"
+                    style={{ color: '#8A97A6' }}
                   >
                     {content}
                   </button>
@@ -128,6 +133,7 @@ export function AppFooter({ onOpenProfileSettings }: { onOpenProfileSettings?: (
                     key={item.label}
                     href={item.href}
                     className="inline-flex items-center justify-center"
+                    style={{ color: '#8A97A6' }}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -137,7 +143,12 @@ export function AppFooter({ onOpenProfileSettings }: { onOpenProfileSettings?: (
               }
 
               return (
-                <Link key={item.label} href={item.href || '/'} className="inline-flex items-center justify-center">
+                <Link 
+                  key={item.label} 
+                  href={item.href || '/'} 
+                  className="inline-flex items-center justify-center"
+                  style={{ color: '#8A97A6' }}
+                >
                   {content}
                 </Link>
               );
@@ -146,7 +157,8 @@ export function AppFooter({ onOpenProfileSettings }: { onOpenProfileSettings?: (
             <button
               type="button"
               onClick={() => setShowSignOutConfirm(true)}
-              className="inline-flex items-center justify-center text-[var(--color-muted)] transition-colors hover:text-[var(--color-lime)]"
+              className="inline-flex items-center justify-center transition-colors"
+              style={{ color: '#8A97A6' }}
             >
               Sign out
             </button>

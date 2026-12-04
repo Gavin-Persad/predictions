@@ -15,7 +15,10 @@ export default function LaveryCupTile({ onTileClick }: LaveryCupTileProps) {
       }}
     >
       <div className="flex items-center gap-3">
-        <span className="text-xl">🎯</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B6F23C" strokeWidth="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 7v5l3.5 3.5"></path>
+        </svg>
         <div>
           <div className="font-semibold" style={{ color: '#E8EDF2' }}>
             Lavery Cup

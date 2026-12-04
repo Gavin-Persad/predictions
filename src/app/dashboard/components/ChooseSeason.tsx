@@ -28,19 +28,19 @@ export default function ChooseSeasonModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
       <div
         className="w-full max-w-md rounded-[18px] border p-5 shadow-2xl"
-        style={{ backgroundColor: colors.panel, borderColor: colors.border }}
+        style={{ backgroundColor: '#1A2332', borderColor: colors.border }}
       >
         <div className="mb-5 flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">Choose season</p>
-            <h3 className="text-xl font-semibold text-[var(--color-text)]">Season selector</h3>
+            <p className="text-xs uppercase tracking-[0.14em]" style={{ color: '#8A97A6' }}>Choose season</p>
+            <h3 className="text-xl font-semibold" style={{ color: '#E8EDF2' }}>Season selector</h3>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border px-3 py-1.5 text-sm font-medium text-[var(--color-text)]"
-            style={{ borderColor: colors.borderStrong, backgroundColor: colors.field }}
+            className="rounded-full border px-3 py-1.5 text-sm font-medium"
+            style={{ borderColor: colors.borderStrong, backgroundColor: '#0B0F14', color: '#E8EDF2' }}
           >
             Close
           </button>
@@ -65,12 +65,13 @@ export default function ChooseSeasonModal({
                   onClick={() => onSelectSeason(season)}
                   className="flex w-full items-center justify-between rounded-lg border px-3 py-3 text-left transition-colors"
                   style={{
-                    backgroundColor: isSelected ? colors.background : colors.field,
+                    backgroundColor: isSelected ? colors.background : '#1A2332',
                     borderColor: isSelected ? colors.lime : colors.borderStrong,
+                    color: '#E8EDF2'
                   }}
                 >
-                  <span className="text-base font-medium text-[var(--color-text)]">{season.name}</span>
-                  <span className="text-xs font-medium" style={{ color: isSelected ? colors.lime : colors.muted }}>
+                  <span className="text-base font-medium" style={{ color: '#E8EDF2' }}>{season.name}</span>
+                  <span className="text-xs font-medium" style={{ color: isSelected ? colors.lime : '#8A97A6' }}>
                     {isSelected ? 'Selected' : 'Choose'}
                   </span>
                 </button>
