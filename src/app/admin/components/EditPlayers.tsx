@@ -2,7 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 
-export default function AwardsPage() {
+type EditPlayersProps = {
+  seasonId: string;
+  onClose: () => void;
+};
+
+export default function EditPlayers({ seasonId, onClose }: EditPlayersProps) {
   const router = useRouter();
 
   return (
@@ -14,7 +19,7 @@ export default function AwardsPage() {
         {/* Header Section */}
         <div className="mb-6 flex items-center gap-4">
           <button
-            onClick={() => router.back()}
+            onClick={onClose}
             className="p-2 hover:opacity-80 transition-opacity"
             style={{ color: '#8A97A6' }}
           >
@@ -28,7 +33,7 @@ export default function AwardsPage() {
               Admin
             </div>
             <div className="text-lg font-semibold" style={{ color: '#E8EDF2' }}>
-              Awards
+              Players
             </div>
           </div>
         </div>
@@ -38,7 +43,7 @@ export default function AwardsPage() {
           className="p-8 rounded-lg border text-center"
           style={{ borderColor: '#3A4A5E', backgroundColor: 'rgba(58, 74, 94, 0.1)' }}
         >
-          <p style={{ color: '#8A97A6' }}>Awards Management - Coming Soon</p>
+          <p style={{ color: '#8A97A6' }}>Players Management - Coming Soon</p>
         </div>
       </div>
     </main>

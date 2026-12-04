@@ -2,7 +2,11 @@
 
 import { useRouter } from 'next/navigation';
 
-export default function GeorgeCupPage() {
+type CreateSeasonProps = {
+  onClose: () => void;
+};
+
+export default function CreateSeason({ onClose }: CreateSeasonProps) {
   const router = useRouter();
 
   return (
@@ -14,7 +18,7 @@ export default function GeorgeCupPage() {
         {/* Header Section */}
         <div className="mb-6 flex items-center gap-4">
           <button
-            onClick={() => router.back()}
+            onClick={onClose}
             className="p-2 hover:opacity-80 transition-opacity"
             style={{ color: '#8A97A6' }}
           >
@@ -28,7 +32,7 @@ export default function GeorgeCupPage() {
               Admin
             </div>
             <div className="text-lg font-semibold" style={{ color: '#E8EDF2' }}>
-              George Cup
+              Create New Season
             </div>
           </div>
         </div>
@@ -38,7 +42,7 @@ export default function GeorgeCupPage() {
           className="p-8 rounded-lg border text-center"
           style={{ borderColor: '#3A4A5E', backgroundColor: 'rgba(58, 74, 94, 0.1)' }}
         >
-          <p style={{ color: '#8A97A6' }}>George Cup Management - Coming Soon</p>
+          <p style={{ color: '#8A97A6' }}>Create Season Management - Coming Soon</p>
         </div>
       </div>
     </main>

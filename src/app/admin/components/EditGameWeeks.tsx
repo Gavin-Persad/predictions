@@ -2,7 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 
-export default function LaveryCupPage() {
+type EditGameWeeksProps = {
+  seasonId: string;
+  onClose: () => void;
+};
+
+export default function EditGameWeeks({ seasonId, onClose }: EditGameWeeksProps) {
   const router = useRouter();
 
   return (
@@ -14,7 +19,7 @@ export default function LaveryCupPage() {
         {/* Header Section */}
         <div className="mb-6 flex items-center gap-4">
           <button
-            onClick={() => router.back()}
+            onClick={onClose}
             className="p-2 hover:opacity-80 transition-opacity"
             style={{ color: '#8A97A6' }}
           >
@@ -28,7 +33,7 @@ export default function LaveryCupPage() {
               Admin
             </div>
             <div className="text-lg font-semibold" style={{ color: '#E8EDF2' }}>
-              Lavery Cup
+              Game Weeks
             </div>
           </div>
         </div>
@@ -38,7 +43,7 @@ export default function LaveryCupPage() {
           className="p-8 rounded-lg border text-center"
           style={{ borderColor: '#3A4A5E', backgroundColor: 'rgba(58, 74, 94, 0.1)' }}
         >
-          <p style={{ color: '#8A97A6' }}>Lavery Cup Management - Coming Soon</p>
+          <p style={{ color: '#8A97A6' }}>Game Weeks Management - Coming Soon</p>
         </div>
       </div>
     </main>

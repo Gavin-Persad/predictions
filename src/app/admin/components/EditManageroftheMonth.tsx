@@ -2,7 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 
-export default function ManagerOfMonthPage() {
+type EditManageroftheMonthProps = {
+  seasonId: string;
+  onClose: () => void;
+};
+
+export default function EditManageroftheMonth({ seasonId, onClose }: EditManageroftheMonthProps) {
   const router = useRouter();
 
   return (
@@ -14,7 +19,7 @@ export default function ManagerOfMonthPage() {
         {/* Header Section */}
         <div className="mb-6 flex items-center gap-4">
           <button
-            onClick={() => router.back()}
+            onClick={onClose}
             className="p-2 hover:opacity-80 transition-opacity"
             style={{ color: '#8A97A6' }}
           >

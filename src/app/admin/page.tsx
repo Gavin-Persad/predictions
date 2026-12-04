@@ -7,6 +7,20 @@ import { supabase } from '../../../supabaseClient';
 import { useRouter } from 'next/navigation';
 import ForScoresTile from './components/ForScoresTile';
 import ReadyForScores from './components/ReadyForScores';
+import GameWeeksTile from './tiles/GameWeeksTile';
+import PlayersTile from './tiles/PlayersTile';
+import GeorgeCupTile from './tiles/GeorgeCupTile';
+import LaveryCupTile from './tiles/LaveryCupTile';
+import ManagerOfTheMonthTile from './tiles/ManagerOfTheMonthTile';
+import AwardsTile from './tiles/AwardsTile';
+import CreateSeasonTile from './tiles/CreateSeasonTile';
+import EditGameWeeks from './components/EditGameWeeks';
+import EditPlayers from './components/EditPlayers';
+import EditGeorgeCup from './components/EditGeorgeCup';
+import EditLaveryCup from './components/EditLaveryCup';
+import EditManageroftheMonth from './components/EditManageroftheMonth';
+import EditAwards from './components/EditAwards';
+import CreateSeason from './components/CreateSeason';
 
 type UserProfile = {
   id: string;
@@ -19,6 +33,7 @@ export default function AdminPage() {
   const [currentSeasonId, setCurrentSeasonId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showReadyForScores, setShowReadyForScores] = useState(false);
+  const [activeComponent, setActiveComponent] = useState<string | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -80,6 +95,68 @@ export default function AdminPage() {
     );
   }
 
+  if (activeComponent === 'gameweeks' && currentSeasonId) {
+    return (
+      <EditGameWeeks
+        seasonId={currentSeasonId}
+        onClose={() => setActiveComponent(null)}
+      />
+    );
+  }
+
+  if (activeComponent === 'players' && currentSeasonId) {
+    return (
+      <EditPlayers
+        seasonId={currentSeasonId}
+        onClose={() => setActiveComponent(null)}
+      />
+    );
+  }
+
+  if (activeComponent === 'george-cup' && currentSeasonId) {
+    return (
+      <EditGeorgeCup
+        seasonId={currentSeasonId}
+        onClose={() => setActiveComponent(null)}
+      />
+    );
+  }
+
+  if (activeComponent === 'lavery-cup' && currentSeasonId) {
+    return (
+      <EditLaveryCup
+        seasonId={currentSeasonId}
+        onClose={() => setActiveComponent(null)}
+      />
+    );
+  }
+
+  if (activeComponent === 'manager-of-month' && currentSeasonId) {
+    return (
+      <EditManageroftheMonth
+        seasonId={currentSeasonId}
+        onClose={() => setActiveComponent(null)}
+      />
+    );
+  }
+
+  if (activeComponent === 'awards' && currentSeasonId) {
+    return (
+      <EditAwards
+        seasonId={currentSeasonId}
+        onClose={() => setActiveComponent(null)}
+      />
+    );
+  }
+
+  if (activeComponent === 'create-season') {
+    return (
+      <CreateSeason
+        onClose={() => setActiveComponent(null)}
+      />
+    );
+  }
+
   return (
     <main
       className="relative min-h-screen overflow-hidden"
@@ -130,47 +207,8 @@ export default function AdminPage() {
             Every Week
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <button
-              onClick={() => router.push('/admin/gameweeks')}
-              className="p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
-              style={{ 
-                borderColor: '#3A4A5E',
-                backgroundColor: 'transparent'
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">📅</span>
-                <div>
-                  <div className="font-semibold" style={{ color: '#E8EDF2' }}>
-                    Game weeks
-                  </div>
-                  <div className="text-xs" style={{ color: '#8A97A6' }}>
-                    Create or edit weeks
-                  </div>
-                </div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => router.push('/admin/players')}
-              className="p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
-              style={{ 
-                borderColor: '#3A4A5E',
-                backgroundColor: 'transparent'
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">👥</span>
-                <div>
-                  <div className="font-semibold" style={{ color: '#E8EDF2' }}>
-                    Players
-                  </div>
-                  <div className="text-xs" style={{ color: '#8A97A6' }}>
-                    Season sign-ups and admins
-                  </div>
-                </div>
-              </div>
-            </button>
+            <GameWeeksTile onTileClick={() => setActiveComponent('gameweeks')} />
+            <PlayersTile onTileClick={() => setActiveComponent('players')} />
           </div>
         </div>
 
@@ -183,89 +221,10 @@ export default function AdminPage() {
             Competitions and awards
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <button
-              onClick={() => router.push('/admin/george-cup')}
-              className="p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
-              style={{ 
-                borderColor: '#3A4A5E',
-                backgroundColor: 'transparent'
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">🏆</span>
-                <div>
-                  <div className="font-semibold" style={{ color: '#E8EDF2' }}>
-                    George Cup
-                  </div>
-                  <div className="text-xs" style={{ color: '#8A97A6' }}>
-                    Draw and manage rounds
-                  </div>
-                </div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => router.push('/admin/lavery-cup')}
-              className="p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
-              style={{ 
-                borderColor: '#3A4A5E',
-                backgroundColor: 'transparent'
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">🎯</span>
-                <div>
-                  <div className="font-semibold" style={{ color: '#E8EDF2' }}>
-                    Lavery Cup
-                  </div>
-                  <div className="text-xs" style={{ color: '#8A97A6' }}>
-                    Selections and results
-                  </div>
-                </div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => router.push('/admin/manager-of-month')}
-              className="p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
-              style={{ 
-                borderColor: '#3A4A5E',
-                backgroundColor: 'transparent'
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">🎖️</span>
-                <div>
-                  <div className="font-semibold" style={{ color: '#E8EDF2' }}>
-                    Manager of the Month
-                  </div>
-                  <div className="text-xs" style={{ color: '#8A97A6' }}>
-                    Set months and winners
-                  </div>
-                </div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => router.push('/admin/awards')}
-              className="p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
-              style={{ 
-                borderColor: '#3A4A5E',
-                backgroundColor: 'transparent'
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">🏅</span>
-                <div>
-                  <div className="font-semibold" style={{ color: '#E8EDF2' }}>
-                    Awards
-                  </div>
-                  <div className="text-xs" style={{ color: '#8A97A6' }}>
-                    Mark winners for everyone to see
-                  </div>
-                </div>
-              </div>
-            </button>
+            <GeorgeCupTile onTileClick={() => setActiveComponent('george-cup')} />
+            <LaveryCupTile onTileClick={() => setActiveComponent('lavery-cup')} />
+            <ManagerOfTheMonthTile onTileClick={() => setActiveComponent('manager-of-month')} />
+            <AwardsTile onTileClick={() => setActiveComponent('awards')} />
           </div>
         </div>
 
@@ -277,26 +236,7 @@ export default function AdminPage() {
           >
             Season
           </div>
-          <button
-            onClick={() => router.push('/admin/create-season')}
-            className="w-full p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
-            style={{ 
-              borderColor: '#3A4A5E',
-              backgroundColor: 'transparent'
-            }}
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-xl">➕</span>
-              <div>
-                <div className="font-semibold" style={{ color: '#E8EDF2' }}>
-                  Create new season
-                </div>
-                <div className="text-xs" style={{ color: '#8A97A6' }}>
-                  Done once a year
-                </div>
-              </div>
-            </div>
-          </button>
+          <CreateSeasonTile onTileClick={() => setActiveComponent('create-season')} />
         </div>
       </div>
     </main>
