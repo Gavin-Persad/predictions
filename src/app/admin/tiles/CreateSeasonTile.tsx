@@ -11,7 +11,8 @@ export default function CreateSeasonTile({ onTileClick }: CreateSeasonTileProps)
       className="w-full p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
       style={{ 
         borderColor: '#3A4A5E',
-        backgroundColor: 'transparent'
+        background: 'linear-gradient(135deg, rgba(58, 74, 94, 0.3) 0%, rgba(26, 35, 50, 0.1) 100%)',
+        backgroundColor: 'rgba(58, 74, 94, 0.15)'
       }}
     >
       <div className="flex items-center gap-3">
@@ -21,10 +22,10 @@ export default function CreateSeasonTile({ onTileClick }: CreateSeasonTileProps)
         </svg>
         <div>
           <div className="font-semibold" style={{ color: '#E8EDF2' }}>
-            Create new season
+            Create/Edit Season
           </div>
           <div className="text-xs" style={{ color: '#8A97A6' }}>
-            Done once a year
+            Create or manage seasons
           </div>
         </div>
       </div>

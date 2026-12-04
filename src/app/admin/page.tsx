@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '../../../supabaseClient';
 import { useRouter } from 'next/navigation';
 import { AppHeader, AppFooter } from '../headerandfooter';
+import PitchBackground from '../stylecomponents/background';
 import ChooseSeasonModal from '../dashboard/components/ChooseSeason';
 import ForScoresTile from './components/ForScoresTile';
 import ReadyForScores from './components/ReadyForScores';
@@ -280,6 +281,7 @@ export default function AdminPage() {
         className="relative min-h-screen overflow-hidden"
         style={{ backgroundColor: '#0B0F14' }}
       >
+        <PitchBackground className="pointer-events-none fixed inset-0 opacity-70" />
         <AppHeader
           profileName={currentProfile?.username}
           seasonName={currentSeasonName}

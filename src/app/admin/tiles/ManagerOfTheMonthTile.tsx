@@ -11,7 +11,8 @@ export default function ManagerOfTheMonthTile({ onTileClick }: ManagerOfTheMonth
       className="p-4 rounded-lg border text-left hover:opacity-80 transition-opacity"
       style={{ 
         borderColor: '#3A4A5E',
-        backgroundColor: 'transparent'
+        background: 'linear-gradient(135deg, rgba(58, 74, 94, 0.3) 0%, rgba(26, 35, 50, 0.1) 100%)',
+        backgroundColor: 'rgba(58, 74, 94, 0.15)'
       }}
     >
       <div className="flex items-center gap-3">

@@ -2,6 +2,8 @@
 
 "use client";
 
+import PitchBackground from '../../stylecomponents/background';
+
 type ReadyForScoresProps = {
   seasonId: string;
   onClose: () => void;
@@ -13,6 +15,7 @@ export default function ReadyForScores({ seasonId, onClose }: ReadyForScoresProp
       className="relative min-h-screen overflow-hidden"
       style={{ backgroundColor: '#0B0F14' }}
     >
+      <PitchBackground className="pointer-events-none fixed inset-0 opacity-70" />
       <div className="relative z-10 mx-auto max-w-[1280px] px-4 py-5 md:px-6 lg:px-8">
         {/* Header Section */}
         <div className="mb-6 flex items-center justify-between">
