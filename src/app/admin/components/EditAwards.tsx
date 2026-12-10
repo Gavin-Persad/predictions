@@ -125,7 +125,6 @@ export default function EditAwards({ seasonId, onClose }: EditAwardsProps) {
         // Create a map of award_id -> [winner_ids]
         const winnersMap = new Map<string, string[]>();
         if (winnersData) {
-          console.log('Winners data fetched:', winnersData);
           winnersData.forEach((w) => {
             if (!winnersMap.has(w.award_id)) {
               winnersMap.set(w.award_id, []);
@@ -134,10 +133,7 @@ export default function EditAwards({ seasonId, onClose }: EditAwardsProps) {
               winnersMap.get(w.award_id)!.push(w.winner_id);
             }
           });
-        } else {
-          console.log('No winners data fetched');
         }
-        console.log('Winners map:', winnersMap);
 
         // Create a map of award_id -> note
         const notesMap = new Map<string, string>();
@@ -538,12 +534,16 @@ export default function EditAwards({ seasonId, onClose }: EditAwardsProps) {
                           newRows[idx].winner_id = e.target.value || null;
                           setLeagueRows(newRows);
                         }}
-                        className="w-full p-2 rounded bg-transparent border mt-1"
-                        style={{ borderColor: '#3A4A5E', color: '#E8EDF2' }}
+                        className="w-full p-2 rounded border mt-1"
+                        style={{
+                          borderColor: '#3A4A5E',
+                          color: '#E8EDF2',
+                          backgroundColor: '#1A2332',
+                        }}
                       >
                         <option value="">Select Winner</option>
                         {players.map((p) => (
-                          <option key={p.id} value={p.id}>
+                          <option key={p.id} value={p.id} style={{ backgroundColor: '#1A2332', color: '#E8EDF2' }}>
                             {p.username}
                           </option>
                         ))}
@@ -616,11 +616,15 @@ export default function EditAwards({ seasonId, onClose }: EditAwardsProps) {
                           newRows[idx].sub_type = e.target.value as 'winner' | 'runner_up';
                           setCupRows(newRows);
                         }}
-                        className="w-full p-2 rounded bg-transparent border mt-1"
-                        style={{ borderColor: '#3A4A5E', color: '#E8EDF2' }}
+                        className="w-full p-2 rounded border mt-1"
+                        style={{
+                          borderColor: '#3A4A5E',
+                          color: '#E8EDF2',
+                          backgroundColor: '#1A2332',
+                        }}
                       >
-                        <option value="winner">Winner</option>
-                        <option value="runner_up">Runner Up</option>
+                        <option value="winner" style={{ backgroundColor: '#1A2332', color: '#E8EDF2' }}>Winner</option>
+                        <option value="runner_up" style={{ backgroundColor: '#1A2332', color: '#E8EDF2' }}>Runner Up</option>
                       </select>
                     </div>
                     <div className="flex-1">
@@ -650,12 +654,16 @@ export default function EditAwards({ seasonId, onClose }: EditAwardsProps) {
                           newRows[idx].winner_id = e.target.value || null;
                           setCupRows(newRows);
                         }}
-                        className="w-full p-2 rounded bg-transparent border mt-1"
-                        style={{ borderColor: '#3A4A5E', color: '#E8EDF2' }}
+                        className="w-full p-2 rounded border mt-1"
+                        style={{
+                          borderColor: '#3A4A5E',
+                          color: '#E8EDF2',
+                          backgroundColor: '#1A2332',
+                        }}
                       >
                         <option value="">Select Winner</option>
                         {players.map((p) => (
-                          <option key={p.id} value={p.id}>
+                          <option key={p.id} value={p.id} style={{ backgroundColor: '#1A2332', color: '#E8EDF2' }}>
                             {p.username}
                           </option>
                         ))}
@@ -745,12 +753,16 @@ export default function EditAwards({ seasonId, onClose }: EditAwardsProps) {
                           newRows[idx].winner_id = e.target.value || null;
                           setMotmRows(newRows);
                         }}
-                        className="w-full p-2 rounded bg-transparent border mt-1"
-                        style={{ borderColor: '#3A4A5E', color: '#E8EDF2' }}
+                        className="w-full p-2 rounded border mt-1"
+                        style={{
+                          borderColor: '#3A4A5E',
+                          color: '#E8EDF2',
+                          backgroundColor: '#1A2332',
+                        }}
                       >
                         <option value="">Select Winner</option>
                         {players.map((p) => (
-                          <option key={p.id} value={p.id}>
+                          <option key={p.id} value={p.id} style={{ backgroundColor: '#1A2332', color: '#E8EDF2' }}>
                             {p.username}
                           </option>
                         ))}
@@ -887,12 +899,16 @@ export default function EditAwards({ seasonId, onClose }: EditAwardsProps) {
                                   setSpecialRows(newRows);
                                 }
                               }}
-                              className="flex-1 p-2 rounded bg-transparent border"
-                              style={{ borderColor: '#3A4A5E', color: '#E8EDF2' }}
+                              className="flex-1 p-2 rounded border"
+                              style={{
+                                borderColor: '#3A4A5E',
+                                color: '#E8EDF2',
+                                backgroundColor: '#1A2332',
+                              }}
                             >
                               <option value="">Select Winner</option>
                               {players.map((p) => (
-                                <option key={p.id} value={p.id}>
+                                <option key={p.id} value={p.id} style={{ backgroundColor: '#1A2332', color: '#E8EDF2' }}>
                                   {p.username}
                                 </option>
                               ))}
