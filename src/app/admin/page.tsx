@@ -72,7 +72,7 @@ export default function AdminPage() {
       const { data: seasonsData, error: seasonsError } = await supabase
         .from('seasons')
         .select('id, name')
-        .order('created_at', { ascending: false });
+        .order('start_date', { ascending: false });
 
       if (!seasonsError && seasonsData) {
         setSeasons(seasonsData as Season[]);

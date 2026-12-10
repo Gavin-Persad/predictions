@@ -27,7 +27,7 @@ export default function AdminHeader({ currentSeasonId, onSeasonChange }: AdminHe
         const { data, error } = await supabase
           .from('seasons')
           .select('id, name, created_at')
-          .order('created_at', { ascending: false });
+          .order('start_date', { ascending: false });
 
         if (error) {
           console.error('Error fetching seasons:', error);

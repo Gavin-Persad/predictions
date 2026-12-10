@@ -37,7 +37,7 @@ export default function AdminBar() {
         const { data: seasonData, error: seasonError } = await supabase
           .from('seasons')
           .select('id')
-          .order('created_at', { ascending: false })
+          .order('start_date', { ascending: false })
           .limit(1)
           .single();
 

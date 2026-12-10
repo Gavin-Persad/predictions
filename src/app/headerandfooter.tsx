@@ -207,7 +207,7 @@ export default function DashboardShell({
           const { data: season } = await supabase
             .from('seasons')
             .select('name')
-            .order('created_at', { ascending: false })
+            .order('start_date', { ascending: false })
             .limit(1)
             .maybeSingle();
 
